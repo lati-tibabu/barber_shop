@@ -1,4 +1,4 @@
-const Transaction = require('../models/Transaction');
+const { Transaction } = require('../models');
 const { Op } = require('sequelize');
 
 exports.syncTransactions = async (req, res) => {

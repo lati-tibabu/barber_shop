@@ -42,3 +42,18 @@ exports.deleteUser = async (req, res) => {
         res.status(500).json({ message: 'Server error', error: err.message });
     }
 };
+exports.updateProfilePin = async (req, res) => {
+    try {
+        const { id, currentPin, newPin } = req.body;
+        const user = await User.findByPk(id);
+
+        if (!user || user.pin !== currentPin) {
+            return res.status(400).json({ message: 'Invalid current PIN' });
+        }
+
+        await User.update({ pin: newPin }, { where: { id } });
+        res.json({ message: 'PIN updated successfully' });
+    } catch (err) {
+        res.status(500).json({ message: 'Server error', error: err.message });
+    }
+};

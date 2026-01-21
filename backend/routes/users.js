@@ -5,6 +5,7 @@ const userController = require('../controllers/userController');
 router.get('/', userController.getAllUsers);
 router.post('/', userController.createUser);
 router.put('/:id', userController.updateUser);
+router.put('/profile/pin', userController.updateProfilePin);
 router.delete('/:id', userController.deleteUser);
 
 module.exports = router;

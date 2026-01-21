@@ -9,6 +9,16 @@ exports.getServices = async (req, res) => {
     }
 };
 
+exports.addService = async (req, res) => {
+    const { name, price } = req.body;
+    try {
+        const service = await ServiceType.create({ name, price });
+        res.status(201).json(service);
+    } catch (err) {
+        res.status(500).json({ message: 'Server error', error: err.message });
+    }
+};
+
 exports.updateService = async (req, res) => {
     try {
         const { id } = req.params;
