@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #d4af37;
+  --color-dark-bg: #0d0d0d;
+  --color-card-bg: #1a1a1a;
+}
+
+:root {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-dark-bg text-gray-200 font-sans;
+}
+
+/* Base custom utility for the premium buttons we had */
+@layer components {
+  .btn {
+    @apply w-full py-4 px-6 rounded-xl font-bold text-lg transition-all active:scale-[0.98] active:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-gold text-black;
+  }
+
+  .btn-accent {
+    @apply bg-gray-800 text-white;
+  }
+
+  .card {
+    @apply bg-card-bg rounded-2xl p-6 shadow-2xl mb-6;
+  }
+}
