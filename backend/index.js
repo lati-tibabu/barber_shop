@@ -4,9 +4,7 @@ const bodyParser = require('body-parser');
 require('dotenv').config();
 
 const sequelize = require('./config/database');
-const User = require('./models/User');
-const ServiceType = require('./models/ServiceType');
-const Transaction = require('./models/Transaction');
+const { User, Shop, ServiceType, Transaction } = require('./models');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,6 +17,8 @@ app.use(bodyParser.json());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/services', require('./routes/services'));
 app.use('/api/transactions', require('./routes/transactions'));
+app.use('/api/shops', require('./routes/shops'));
+app.use('/api/users', require('./routes/users'));
 
 app.get('/', (req, res) => {
     res.send('Barbershop API is running...');

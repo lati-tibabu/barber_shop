@@ -11,6 +11,10 @@ const Transaction = sequelize.define('Transaction', {
         type: DataTypes.UUID,
         allowNull: false,
     },
+    shopId: {
+        type: DataTypes.UUID,
+        allowNull: false,
+    },
     serviceTypeId: {
         type: DataTypes.UUID,
         allowNull: false,

@@ -1,17 +1,19 @@
 const User = require('../models/User');
 
 exports.login = async (req, res) => {
-    const { pin } = req.body;
+    const { username, pin } = req.body;
     try {
-        const user = await User.findOne({ where: { pin, active: true } });
+        const user = await User.findOne({ where: { username, pin, active: true } });
         if (!user) {
-            return res.status(401).json({ message: 'Invalid PIN' });
+            return res.status(401).json({ message: 'Invalid credentials' });
         }
         // For simplicity, returning user data. In a real app, use JWT.
         res.json({
             id: user.id,
             name: user.name,
-            role: user.role
+            username: user.username,
+            role: user.role,
+            shopId: user.shopId
         });
     } catch (err) {
         res.status(500).json({ message: 'Server error', error: err.message });
